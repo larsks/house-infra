@@ -1,19 +1,30 @@
 volumes:
   prometheus-data:
+  prometheus-secrets:
 
 services:
+  prometheus-init:
+    build:
+      context: prometheus-init
+      dockerfile: Containerfile
+    volumes:
+      - /volume1/docker/secrets:/run/secrets
+      - prometheus-secrets:/output
+    networks:
+      services: {}
   prometheus:
     build:
       context: .
       dockerfile: Containerfile
     volumes:
       - prometheus-data:/prometheus
+      - prometheus-secrets:/run/secrets
     networks:
       - services
-    secrets:
-      - garage_metrics_token
     restart: unless-stopped
     depends_on:
+      prometheus-init:
+        condition: service_completed_successfully
       traefik:
         condition: service_healthy
       docker-exporter:
@@ -31,7 +42,3 @@ services:
       - "traefik.http.routers.prometheus.entrypoints=websecure"
       - "traefik.http.routers.prometheus.tls=true"
       - "traefik.http.routers.prometheus.tls.certresolver=step-ca"
-
-secrets:
-  garage_metrics_token:
-    file: /volume1/docker/services/garage/secrets/metrics_token
