@@ -1,7 +1,22 @@
 volumes:
   garage-data:
+  garage-secrets:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=256m,uid=0,gid=0,mode=1700"
 
 services:
+  garage-init:
+    build:
+      context: garage-init
+      dockerfile: Containerfile
+    volumes:
+      - "/volume1/docker/secrets:/run/secrets"
+      - "garage-secrets:/output"
+    networks:
+      services: {}
   garage:
     build:
       context: .
@@ -29,6 +44,8 @@ services:
       retries: 3
       start_period: 30s
     depends_on:
+      garage-init:
+        condition: service_completed_successfully
       traefik:
         condition: service_healthy
     labels:

@@ -1,0 +1,9 @@
+FROM docker.io/alpine:3.24
+RUN apk add \
+  curl \
+  bash \
+  jq
+
+WORKDIR /scripts
+COPY extract-vault-secrets.sh ./
+CMD ["sh", "/scripts/extract-vault-secrets.sh"]
