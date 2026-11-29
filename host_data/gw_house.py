@@ -111,6 +111,8 @@ data = {
         {"name": ".keg.house", "address": "192.168.1.210"},
         {"name": "loghost.house", "address": "192.168.1.211"},
         {"name": "vmetrics.house", "address": "192.168.5.10"},
+        {"name": "ca.house", "address": "192.168.1.209"},
+        {"name": "mqtt.house", "address": "192.168.1.208"},
     ],
     "fw_rules_ipv4": [
         {
