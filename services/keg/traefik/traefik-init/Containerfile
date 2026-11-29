@@ -1,0 +1,10 @@
+FROM docker.io/alpine:3.24
+RUN apk add \
+  curl \
+  bash \
+  jq \
+  apache2-utils
+
+WORKDIR /scripts
+COPY vault-to-htpasswd.sh /scripts/vault-to-htpasswd.sh
+CMD ["sh", "/scripts/vault-to-htpasswd.sh"]

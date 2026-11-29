@@ -1,7 +1,24 @@
 volumes:
   traefik-data:
+  traefik-secrets:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=256m,uid=0,gid=0,mode=1700"
 
 services:
+  traefik-init:
+    build:
+      context: traefik-init
+      dockerfile: Containerfile
+    volumes:
+      - "/volume1/docker/secrets:/run/secrets"
+      - traefik-secrets:/output
+    environment:
+      HTPASSWD_SERVICES: registry
+    networks:
+      services: {}
   traefik:
     image: docker.io/traefik:v3.7
     command:
@@ -24,6 +41,7 @@ services:
       - GOMEMLIMIT=128MiB
     volumes:
       - traefik-data:/data
+      - traefik-secrets:/run/secrets
       - /run/docker.sock:/run/docker.sock
     networks:
       house:
@@ -36,6 +54,8 @@ services:
       timeout: 5s
       retries: 3
     depends_on:
+      traefik-init:
+        condition: service_completed_successfully
       step-ca:
         condition: service_healthy
 
