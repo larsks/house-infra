@@ -4,7 +4,7 @@ APPDIR=/volume1/scripts
 CA_CERTIFICATE=$APPDIR/house-ca.crt
 ACME_CONFIG_HOME="$APPDIR/data/acme"
 
-$APPDIR/acme.sh --server https://keg.house:9000/acme/acme/directory \
+$APPDIR/acme.sh --server https://ca.house:9000/acme/acme/directory \
   --config-home "$ACME_CONFIG_HOME" \
   --webroot /var/lib/letsencrypt \
   -m lars@keg.house -d keg.house \

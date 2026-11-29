@@ -12,3 +12,6 @@ house_ssid = "vks-1"
 
 # where to find acme.sh ACME client
 acme_repo_url = "https://github.com/acmesh-official/acme.sh"
+
+# our local certificate authority
+acme_server = "https://ca.house:9000/acme/acme/directory"

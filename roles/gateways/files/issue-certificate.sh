@@ -15,7 +15,7 @@ $APPDIR/acme.sh --config-home $DATADIR \
   --standalone \
   -d gw.house \
   -m lars@gw.house \
-  --server https://keg.house:9000/acme/acme/directory \
+  --server https://ca.house:9000/acme/acme/directory \
   --ca-bundle "$CA_CERTIFICATE" \
   --days 5 \
   "$@"
