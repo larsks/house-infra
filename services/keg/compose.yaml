@@ -16,6 +16,7 @@ include:
   - traefik/compose.yaml
   - vector/compose.yaml
   - openbao/compose.yaml
+  - mqtt/compose.yaml
 
 networks:
   services:

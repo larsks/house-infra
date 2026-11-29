@@ -1,0 +1,7 @@
+services:
+  mqtt:
+    image: docker.io/eclipse-mosquitto:2.1-alpine
+    networks:
+      house:
+        ipv4_address: 192.168.1.208
+      services: {}
