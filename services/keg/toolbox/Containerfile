@@ -1,2 +1,0 @@
-FROM docker.io/alpine:3.24
-RUN apk add curl bash
