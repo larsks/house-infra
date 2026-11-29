@@ -1,11 +1,6 @@
 volumes:
   garage-data:
   garage-secrets:
-    driver: local
-    driver_opts:
-      type: tmpfs
-      device: tmpfs
-      o: "size=256m,uid=0,gid=0,mode=1700"
 
 services:
   garage-init:
@@ -13,8 +8,8 @@ services:
       context: garage-init
       dockerfile: Containerfile
     volumes:
-      - "/volume1/docker/secrets:/run/secrets"
-      - "garage-secrets:/output"
+      - /volume1/docker/secrets:/run/secrets
+      - garage-secrets:/output
     networks:
       services: {}
   garage:
@@ -25,13 +20,10 @@ services:
       - services
     volumes:
       - garage-data:/data
+      - garage-secrets:/run/secrets
     environment:
       GARAGE_CONFIG_FILE: /config/garage.toml
       GARAGE_ALLOW_WORLD_READABLE_SECRETS: "true"
-    secrets:
-      - rpc_secret
-      - admin_token
-      - metrics_token
     command:
       - /garage
       - server
@@ -70,11 +62,3 @@ services:
       - "traefik.http.routers.garage-admin.entrypoints=websecure"
       - "traefik.http.routers.garage-admin.tls=true"
       - "traefik.http.routers.garage-admin.tls.certresolver=step-ca"
-
-secrets:
-  rpc_secret:
-    file: /volume1/docker/services/garage/secrets/rpc_secret
-  admin_token:
-    file: /volume1/docker/services/garage/secrets/admin_token
-  metrics_token:
-    file: /volume1/docker/services/garage/secrets/metrics_token

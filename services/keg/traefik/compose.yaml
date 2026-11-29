@@ -1,11 +1,6 @@
 volumes:
   traefik-data:
   traefik-secrets:
-    driver: local
-    driver_opts:
-      type: tmpfs
-      device: tmpfs
-      o: "size=256m,uid=0,gid=0,mode=1700"
 
 services:
   traefik-init:
