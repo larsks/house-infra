@@ -25,7 +25,7 @@ services:
       - --entrypoints.web.http.redirections.entrypoint.to=websecure
       - --entrypoints.web.http.redirections.entrypoint.scheme=https
       - --entrypoints.websecure.address=:443
-      - --certificatesresolvers.step-ca.acme.caServer=https://ca.house:9000/acme/acme/directory
+      - --certificatesresolvers.step-ca.acme.caServer=https://ca.house/acme/acme/directory
       - --certificatesresolvers.step-ca.acme.email=traefik@keg.house
       - --certificatesresolvers.step-ca.acme.storage=/data/acme.json
       - --certificatesresolvers.step-ca.acme.httpchallenge=true
