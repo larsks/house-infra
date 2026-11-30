@@ -17,6 +17,7 @@ include:
   - vector/compose.yaml
   - openbao/compose.yaml
   - mqtt/compose.yaml
+  - files/compose.yaml
 
 networks:
   services:

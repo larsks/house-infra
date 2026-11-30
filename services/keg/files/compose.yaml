@@ -1,0 +1,17 @@
+services:
+  files:
+    image: halverneus/static-file-server:latest
+    volumes:
+      - /volume1/web:/web:ro
+    environment:
+      - SHOW_LISTING=true
+      - CORS=false
+    networks:
+      services: {}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.files.rule=Host(`files.keg.house`)"
+      - "traefik.http.services.files.loadbalancer.server.port=8080"
+      - "traefik.http.routers.files.entrypoints=websecure"
+      - "traefik.http.routers.files.tls=true"
+      - "traefik.http.routers.files.tls.certresolver=step-ca"
