@@ -28,5 +28,12 @@ config rule
   option target ACCEPT
   option family ipv4
 
+config rule
+  option name 'Allow-icmp-vlan{{ vlan.id }}'
+  option src 'vlan_{{ vlan.id }}'
+  option proto icmp
+  option target ACCEPT
+  option family ipv4
+
 {% endif %}
 {% endfor %}
