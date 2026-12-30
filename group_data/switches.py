@@ -16,6 +16,7 @@ dnsmasq_authoritative = 1
 dnsmasq_lease_file = "/tmp/dhcp.leases"
 
 ssh_file_transfer_protocol = "scp"
+ssh_config_file = "ssh_config"
 
 node_exporter_listen_interface = "*"
 node_exporter_listen_port = 9100
