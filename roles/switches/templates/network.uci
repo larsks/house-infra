@@ -39,7 +39,7 @@ config bridge-vlan 'bridgevlan{{vlan.id}}'
 config interface 'vlan{{ vlan.id }}'
   option device '{{ vlan.device|default('switch') }}.{{ vlan.id }}'
   option proto 'static'
-  option ipaddr '{{ vlan.cidr | nth_host(1) }}'
+  option ipaddr '{{ vlan.ip | default(vlan.cidr | nth_host(1)) }}'
 
 {% endif %}
 {% endfor %}

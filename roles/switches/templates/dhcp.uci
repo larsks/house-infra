@@ -27,6 +27,13 @@ config dhcp 'vlan{{ vlan.id }}'
   option start  {{ vlan.dhcp_start|default(pool.start) }}
   option limit  {{ vlan.dhcp_limit|default(pool.limit) }}
   option leasetime  {{ vlan.dhcp_leasetime|default('12h') }}
+{% if vlan.gw is defined %}
+  list dhcp_option  'option:router,{{ vlan.gw }}'
+{% endif %}
+{% set dns = vlan.dns|default([vlan.gw] if vlan.gw is defined else []) %}
+{% if dns %}
+  list dhcp_option  'option:dns-server,{{ dns|join(',') }}'
+{% endif %}
 
 {% endif %}
 {% endfor %}

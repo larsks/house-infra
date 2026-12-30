@@ -30,8 +30,8 @@ class OpenwrtFilters(jinja2.ext.Extension):
             raise ValueError("cidr is required when dhcp is enabled on a vlan")
 
         network = ipaddress.ip_network(cidr, strict=False)
-        start = 2
-        limit = network.num_addresses - 3
+        start = 11
+        limit = network.num_addresses - start - 1
         if limit < 1:
             raise ValueError(f"cidr {cidr} is too small to host a dhcp pool")
 
