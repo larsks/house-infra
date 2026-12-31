@@ -77,16 +77,6 @@ data = {
             "macaddress": "c8:9e:43:68:7c:97",
         },
         {
-            "name": "svc-node-0",
-            "ipaddress": "192.168.1.220",
-            "macaddress": "fc:aa:14:fd:76:59",
-        },
-        {
-            "name": "svc-node-1",
-            "ipaddress": "192.168.1.221",
-            "macaddress": "1c:1b:0d:fd:2e:44",
-        },
-        {
             "name": "keg.house",
             "ipaddress": "192.168.1.99",
             "macaddress": "00:11:32:b5:33:b9",
